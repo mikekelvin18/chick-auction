@@ -1,0 +1,912 @@
+/* ── TICKER ── */
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-wrap {
+  background: var(--outline);
+  color: var(--yellow);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 36px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.ticker-label {
+  background: var(--yellow);
+  color: var(--outline);
+  padding: 0 14px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+  border-right: 3px solid var(--outline);
+}
+
+.ticker-track-wrap {
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ticker-scroll linear infinite;
+  padding-left: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --yellow: #FFD700;
+  --yellow-dark: #E6C200;
+  --green: #7EC850;
+  --green-dark: #5AA832;
+  --cream: #FFF8E7;
+  --cream-card: #FFFDF5;
+  --outline: #2C1810;
+  --red: #E74C3C;
+  --text: #2C1810;
+  --shadow: 4px 4px 0px #2C1810;
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── LAYOUT ── */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  width: 100%;
+}
+
+/* ── HEADER ── */
+
+.header {
+  background: var(--green);
+  border-bottom: 4px solid var(--outline);
+  padding: 20px 20px 16px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.leaf-decoration {
+  font-size: 36px;
+}
+
+.site-title {
+  font-family: "Fredoka One", cursive;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--outline);
+  line-height: 1.1;
+}
+
+.site-subtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--outline);
+  border: 3px solid var(--outline);
+  border-radius: 50px;
+  padding: 8px 22px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--outline);
+  transition: transform 0.1s, box-shadow 0.1s;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--outline);
+}
+
+.nav-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.nav-btn-ghost {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ── FOOTER ── */
+
+.footer {
+  background: var(--green);
+  border-top: 4px solid var(--outline);
+  padding: 16px;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ── CHARITY BANNER ── */
+
+.charity-banner {
+  background: #fff0f5;
+  border-top: 3px solid #e8a0b4;
+  border-bottom: 3px solid #e8a0b4;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #b5004f;
+}
+
+/* ── DISCLAIMER BANNER ── */
+
+.disclaimer-banner {
+  background: #fffbe6;
+  border-bottom: 3px solid #e6c200;
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #7a5f00;
+}
+
+/* ── LOADING ── */
+
+.loading {
+  text-align: center;
+  font-size: 1.5rem;
+  font-family: "Fredoka One", cursive;
+  padding: 80px 20px;
+  color: var(--green-dark);
+}
+
+/* ── CHICK GRID ── */
+
+.chick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.chick-card {
+  background: var(--cream-card);
+  border: 3px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chick-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--outline);
+}
+
+.chick-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--outline);
+}
+
+.card-photo-area {
+  width: 100%;
+  background: linear-gradient(to bottom, #d4efba, var(--cream-card));
+  padding: 20px 20px 10px;
+  display: flex;
+  justify-content: center;
+  border-bottom: 2px solid rgba(44, 24, 16, 0.08);
+}
+
+.chick-photo {
+  border-radius: 50%;
+  border: 3px solid var(--outline);
+  display: block;
+  object-fit: cover;
+}
+
+.chick-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow);
+  border-radius: 50%;
+  border: 3px solid var(--outline);
+}
+
+.card-body {
+  padding: 14px 20px 20px;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.chick-label {
+  font-family: "Fredoka One", cursive;
+  font-size: 1.5rem;
+  color: var(--outline);
+}
+
+.bid-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.top-amount {
+  font-family: "Fredoka One", cursive;
+  font-size: 2rem;
+  color: var(--green-dark);
+  line-height: 1;
+}
+
+.top-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--outline);
+}
+
+.top-bidder {
+  font-size: 0.82rem;
+  color: #777;
+}
+
+.no-bids {
+  color: #aaa;
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.bid-count-pill {
+  display: inline-block;
+  background: #e8f5e9;
+  border: 2px solid var(--green);
+  border-radius: 50px;
+  padding: 2px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+/* ── CHICK DESCRIPTION ── */
+
+.chick-description {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #5a7a3a;
+  text-align: center;
+  padding: 8px 16px 0;
+  line-height: 1.4;
+}
+
+/* ── CARD ACTIONS ── */
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ── BUTTONS ── */
+
+.bid-button {
+  background: var(--yellow);
+  color: var(--outline);
+  border: 3px solid var(--outline);
+  border-radius: 50px;
+  padding: 10px 26px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--outline);
+  transition: transform 0.1s, box-shadow 0.1s;
+  display: inline-block;
+  text-align: center;
+}
+
+.bid-button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--outline);
+}
+
+.bid-button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.bid-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bid-button-full {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.suggest-button {
+  background: var(--green);
+  color: #fff;
+  border: 3px solid var(--outline);
+  border-radius: 50px;
+  padding: 10px 26px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--outline);
+  transition: transform 0.1s, box-shadow 0.1s;
+  display: inline-block;
+  text-align: center;
+}
+
+.suggest-button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--outline);
+}
+
+.suggest-button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.suggest-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.suggest-submit {
+  background: var(--green);
+  color: #fff;
+}
+
+/* ── MODAL TABS ── */
+
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.modal-tab {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid var(--outline);
+  border-radius: var(--radius-sm);
+  background: #f0ede6;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.modal-tab-active {
+  background: var(--yellow);
+  box-shadow: 2px 2px 0 var(--outline);
+}
+
+.suggest-note {
+  background: #e8f5e9;
+  border: 2px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: var(--green-dark);
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+/* ── ADMIN DESCRIPTION ── */
+
+.desc-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 2px dashed rgba(44, 24, 16, 0.15);
+  padding-top: 14px;
+  margin-top: 4px;
+  gap: 4px;
+}
+
+.desc-textarea {
+  height: 80px;
+  resize: vertical;
+  border-radius: var(--radius-sm);
+  width: 100%;
+}
+
+/* ── ADMIN SUBMISSIONS ── */
+
+.submissions-section {
+  width: 100%;
+  border-top: 2px dashed rgba(44, 24, 16, 0.15);
+  padding-top: 12px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.submissions-title {
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--outline);
+  margin-bottom: 2px;
+}
+
+.submission-row {
+  background: #f7f7f0;
+  border: 2px solid rgba(44, 24, 16, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.submission-bid {
+  background: #fffbe6;
+  border-color: #e6c200;
+}
+
+.submission-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--outline);
+}
+
+.submission-meta {
+  font-size: 0.78rem;
+  color: #777;
+}
+
+.no-submissions {
+  font-size: 0.82rem;
+  color: #bbb;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* ── MODAL ── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 24, 16, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+}
+
+.modal-box {
+  background: var(--cream-card);
+  border: 4px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 var(--outline);
+  padding: 32px 28px 28px;
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f0ede6;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.modal-title {
+  font-family: "Fredoka One", cursive;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  text-align: center;
+  padding-right: 30px;
+}
+
+.modal-photo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.current-top-bid {
+  background: #e8f5e9;
+  border: 2px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+/* ── FORMS ── */
+
+.form-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 5px;
+  margin-top: 14px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.min-hint {
+  font-weight: 600;
+  color: #999;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 3px solid var(--outline);
+  border-radius: var(--radius-sm);
+  font-family: "Nunito", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(126, 200, 80, 0.25);
+}
+
+.error-msg {
+  background: #ffeef0;
+  border: 2px solid var(--red);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+
+/* ── SUCCESS SCREEN ── */
+
+.success-screen {
+  text-align: center;
+  padding: 12px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.success-emoji {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.success-title {
+  font-family: "Fredoka One", cursive;
+  font-size: 2rem;
+  color: var(--green-dark);
+}
+
+.success-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+  max-width: 320px;
+}
+
+.zelle-addr {
+  display: inline-block;
+  font-size: 1.2rem;
+  color: var(--green-dark);
+  background: #e8f5e9;
+  border: 2px solid var(--green);
+  padding: 3px 12px;
+  border-radius: 8px;
+  font-family: monospace;
+  margin-top: 4px;
+}
+
+/* ── LEADERBOARD ── */
+
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.leader-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--cream-card);
+  border: 3px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+}
+
+.leader-row-gold {
+  background: #fffbe6;
+  border-color: #c8a000;
+  box-shadow: 4px 4px 0 #c8a000;
+}
+
+.leader-row-silver {
+  background: #f6f6f6;
+  border-color: #9a9a9a;
+  box-shadow: 4px 4px 0 #9a9a9a;
+}
+
+.leader-row-bronze {
+  background: #fff2ea;
+  border-color: #b5722a;
+  box-shadow: 4px 4px 0 #b5722a;
+}
+
+.rank-badge {
+  font-family: "Fredoka One", cursive;
+  font-size: 1.5rem;
+  min-width: 44px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.leader-photo {
+  flex-shrink: 0;
+}
+
+.leader-photo-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--outline);
+  object-fit: cover;
+}
+
+.leader-photo-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--outline);
+  background: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.leader-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.leader-chick-name {
+  font-family: "Fredoka One", cursive;
+  font-size: 1.2rem;
+}
+
+.leader-bid-name {
+  font-weight: 700;
+  color: var(--green-dark);
+  font-size: 1.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leader-bidder {
+  font-size: 0.82rem;
+  color: #777;
+}
+
+.leader-no-bids {
+  color: #bbb;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.leader-amount {
+  text-align: right;
+  font-family: "Fredoka One", cursive;
+  font-size: 1.9rem;
+  color: var(--green-dark);
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+
+.leader-bid-count {
+  font-family: "Nunito", sans-serif;
+  font-size: 0.72rem;
+  color: #999;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ── ADMIN ── */
+
+.auth-box {
+  max-width: 400px;
+  margin: 0 auto;
+  background: var(--cream-card);
+  border: 3px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+}
+
+.auth-title {
+  font-family: "Fredoka One", cursive;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.admin-card {
+  background: var(--cream-card);
+  border: 3px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-chick-title {
+  font-family: "Fredoka One", cursive;
+  font-size: 1.3rem;
+}
+
+.admin-current-photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid var(--outline);
+  object-fit: cover;
+}
+
+.admin-photo-placeholder {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid var(--outline);
+  background: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+}
+
+.upload-label {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  border: 3px solid var(--outline);
+  border-radius: 50px;
+  padding: 9px 20px;
+  cursor: pointer;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  box-shadow: 3px 3px 0 var(--outline);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.upload-label:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--outline);
+}
+
+.upload-label.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.upload-status {
+  font-size: 0.88rem;
+  font-weight: 700;
+  min-height: 20px;
+}
